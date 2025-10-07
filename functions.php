@@ -1155,8 +1155,16 @@ add_action('init', 'gi_register_unified_ajax_handlers');
  * セキュリティ検証統一関数
  */
 function gi_verify_ajax_nonce() {
-    return wp_verify_nonce($_POST['nonce'] ?? '', 'gi_ajax_nonce') || 
-           wp_verify_nonce($_POST['_wpnonce'] ?? '', 'gi_ajax_nonce');
+    $nonce = $_POST['nonce'] ?? '';
+    $wpnonce = $_POST['_wpnonce'] ?? '';
+    
+    return (!empty($nonce) && (
+        wp_verify_nonce($nonce, 'gi_ajax_nonce') || 
+        wp_verify_nonce($nonce, 'gi_ai_search_nonce')
+    )) || (!empty($wpnonce) && (
+        wp_verify_nonce($wpnonce, 'gi_ajax_nonce') ||
+        wp_verify_nonce($wpnonce, 'gi_ai_search_nonce')
+    ));
 }
 
 /**

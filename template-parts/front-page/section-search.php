@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
 
 // セッションID生成
 $session_id = 'gi_session_' . wp_generate_uuid4();
-$nonce = wp_create_nonce('gi_ai_search_nonce');
+$nonce = wp_create_nonce('gi_ajax_nonce');
 ?>
 
 <!-- AI Grant Search Section - Monochrome Professional Edition -->
