@@ -5,7 +5,7 @@
  * データ処理、ヘルパー関数、パフォーマンス最適化を統合管理
  * 
  * @package Grant_Insight_Perfect
- * @version 8.0.0
+ * @version 10.0.0-unified
  */
 
 // セキュリティチェック
@@ -607,14 +607,9 @@ function gi_get_acf_field_safely($field_name, $post_id = false, $default = '') {
 }
 
 /**
- * テーマオプション取得
+ * テーマオプション取得 (functions.phpで定義済み - 重複削除)
  */
-function gi_get_theme_option($option_name, $default = '') {
-    if (function_exists('get_theme_mod')) {
-        return get_theme_mod($option_name, $default);
-    }
-    return get_option($option_name, $default);
-}
+// gi_get_theme_option() 関数は functions.php で定義済み
 
 /**
  * 安全なエスケープ
