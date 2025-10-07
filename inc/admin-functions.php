@@ -5,7 +5,7 @@
  * Consolidated admin functionality including customization, metaboxes, and admin UI.
  * 
  * @package Grant_Insight_Perfect  
- * @version 9.0.0 (Consolidated Edition)
+ * @version 10.0.0-unified
  */
 
 // セキュリティチェック

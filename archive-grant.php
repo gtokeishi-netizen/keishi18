@@ -212,39 +212,18 @@ if (!empty($search_params['prefecture'])) {
     
     <!-- Critical CSS -->
     <style>
-    /* ===== Clean & Professional Design System - Monochrome Edition ===== */
+    /* ===== 統一CSS変数システム使用（style.cssで定義済み） ===== */
+    /* archive-grant.php専用の追加変数のみ定義 */
     :root {
-        /* Core Colors - Stylish Monochrome */
-        --primary: #000000;
-        --primary-light: #262626;
-        --primary-dark: #000000;
-        --secondary: #525252;
-        --accent: #171717;
+        /* 互換性エイリアス（既存コードとの互換性のため） */
+        --primary-light: var(--color-gray-800);
+        --secondary: var(--color-gray-600);
+        --accent: var(--color-gray-900);
         
-        /* Neutral Colors - Monochrome Palette */
-        --white: #ffffff;
-        --gray-50: #fafafa;
-        --gray-100: #f5f5f5;
-        --gray-200: #e5e5e5;
-        --gray-300: #d4d4d4;
-        --gray-400: #a3a3a3;
-        --gray-500: #737373;
-        --gray-600: #525252;
-        --gray-700: #404040;
-        --gray-800: #262626;
-        --gray-900: #171717;
-        
-        /* Semantic Colors */
-        --success: #22c55e;
-        --warning: #f59e0b;
-        --danger: #ef4444;
-        --info: #000000;
-        
-        /* Typography */
-        --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        /* 固有の設定（統一変数で対応できない部分） */
         --font-japanese: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic Medium', 'Meiryo', sans-serif;
         
-        /* Spacing */
+        /* スペーシングエイリアス */
         --space-1: 0.25rem;
         --space-2: 0.5rem;
         --space-3: 0.75rem;
@@ -257,22 +236,22 @@ if (!empty($search_params['prefecture'])) {
         --space-16: 4rem;
         --space-20: 5rem;
         
-        /* Border Radius */
+        /* ボーダーラディウスエイリアス */
         --radius-sm: 0.25rem;
         --radius-md: 0.375rem;
         --radius-lg: 0.5rem;
         --radius-xl: 0.75rem;
         --radius-2xl: 1rem;
         
-        /* Shadows */
+        /* シャドウエイリアス */
         --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
         --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
         --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
         --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
         
-        /* Transitions */
-        --transition: all 0.15s ease-in-out;
-        --transition-slow: all 0.3s ease-in-out;
+        /* トランジションエイリアス */
+        --transition: var(--transition-fast);
+        --transition-slow: var(--transition-normal);
     }
     
     /* Reset & Base Styles */
@@ -291,8 +270,8 @@ if (!empty($search_params['prefecture'])) {
     
     body {
         font-family: var(--font-primary);
-        color: var(--gray-900);
-        background-color: var(--gray-50);
+        color: var(--color-gray-900);
+        background-color: var(--color-gray-50);
         font-weight: 400;
     }
     
@@ -312,8 +291,8 @@ if (!empty($search_params['prefecture'])) {
     
     /* ===== HEADER SECTION ===== */
     .clean-header {
-        background: var(--white);
-        border-bottom: 1px solid var(--gray-200);
+        background: var(--color-white);
+        border-bottom: 1px solid var(--color-gray-200);
         padding: var(--space-8) 0;
     }
     
@@ -326,14 +305,14 @@ if (!empty($search_params['prefecture'])) {
     .clean-title {
         font-size: 2.25rem;
         font-weight: 700;
-        color: var(--gray-900);
+        color: var(--color-gray-900);
         margin-bottom: var(--space-4);
         letter-spacing: -0.025em;
     }
     
     .clean-subtitle {
         font-size: 1.125rem;
-        color: var(--gray-600);
+        color: var(--color-gray-600);
         font-weight: 400;
         max-width: 600px;
         margin: 0 auto;
@@ -341,8 +320,8 @@ if (!empty($search_params['prefecture'])) {
     
     /* ===== SEARCH SECTION ===== */
     .clean-search-section {
-        background: var(--white);
-        border-bottom: 1px solid var(--gray-200);
+        background: var(--color-white);
+        border-bottom: 1px solid var(--color-gray-200);
         padding: var(--space-6) 0;
     }
     
@@ -358,22 +337,22 @@ if (!empty($search_params['prefecture'])) {
     .clean-search-input {
         width: 100%;
         padding: var(--space-4) var(--space-4) var(--space-4) 3rem;
-        border: 2px solid var(--gray-300);
+        border: 2px solid var(--color-gray-300);
         border-radius: var(--radius-lg);
         font-size: 1rem;
         font-weight: 400;
-        background: var(--white);
+        background: var(--color-white);
         transition: var(--transition);
     }
     
     .clean-search-input:focus {
         outline: none;
-        border-color: var(--primary);
+        border-color: var(--color-black);
         box-shadow: 0 0 0 3px rgb(37 99 235 / 0.1);
     }
     
     .clean-search-input::placeholder {
-        color: var(--gray-500);
+        color: var(--color-gray-500);
     }
     
     .clean-search-icon {
@@ -381,7 +360,7 @@ if (!empty($search_params['prefecture'])) {
         left: var(--space-4);
         top: 50%;
         transform: translateY(-50%);
-        color: var(--gray-400);
+        color: var(--color-gray-400);
         font-size: 1rem;
     }
     
@@ -393,8 +372,8 @@ if (!empty($search_params['prefecture'])) {
         width: 1.75rem;
         height: 1.75rem;
         border: none;
-        background: var(--gray-300);
-        color: var(--gray-600);
+        background: var(--color-gray-300);
+        color: var(--color-gray-600);
         border-radius: 50%;
         cursor: pointer;
         display: flex;
@@ -406,7 +385,7 @@ if (!empty($search_params['prefecture'])) {
     
     .clean-search-clear:hover {
         background: var(--danger);
-        color: var(--white);
+        color: var(--color-white);
     }
     
     /* Quick Filters */
@@ -422,9 +401,9 @@ if (!empty($search_params['prefecture'])) {
         align-items: center;
         gap: var(--space-2);
         padding: var(--space-3) var(--space-4);
-        background: var(--gray-100);
-        color: var(--gray-700);
-        border: 1px solid var(--gray-200);
+        background: var(--color-gray-100);
+        color: var(--color-gray-700);
+        border: 1px solid var(--color-gray-200);
         border-radius: var(--radius-2xl);
         font-size: 0.875rem;
         font-weight: 500;
@@ -448,8 +427,8 @@ if (!empty($search_params['prefecture'])) {
     }
     
     .clean-filter-pill:hover {
-        background: var(--gray-200);
-        border-color: var(--gray-300);
+        background: var(--color-gray-200);
+        border-color: var(--color-gray-300);
         transform: translateY(-1px);
         box-shadow: var(--shadow-md);
     }
@@ -459,15 +438,15 @@ if (!empty($search_params['prefecture'])) {
     }
     
     .clean-filter-pill.active {
-        background: var(--primary);
-        color: var(--white);
-        border-color: var(--primary);
+        background: var(--color-black);
+        color: var(--color-white);
+        border-color: var(--color-black);
         transform: translateY(-1px);
         box-shadow: var(--shadow-lg);
     }
     
     .clean-filter-pill:focus {
-        outline: 2px solid var(--primary);
+        outline: 2px solid var(--color-black);
         outline-offset: 2px;
     }
     
@@ -487,14 +466,14 @@ if (!empty($search_params['prefecture'])) {
     }
     
     .clean-filter-pill:not(.active) .clean-filter-count {
-        background: var(--primary);
-        color: var(--white);
+        background: var(--color-black);
+        color: var(--color-white);
     }
     
     /* ===== CONTROLS SECTION ===== */
     .clean-controls {
-        background: var(--white);
-        border-bottom: 1px solid var(--gray-200);
+        background: var(--color-white);
+        border-bottom: 1px solid var(--color-gray-200);
         padding: var(--space-4) 0;
     }
     
@@ -515,12 +494,12 @@ if (!empty($search_params['prefecture'])) {
     
     .clean-select {
         padding: var(--space-2) var(--space-4);
-        border: 1px solid var(--gray-300);
+        border: 1px solid var(--color-gray-300);
         border-radius: var(--radius-md);
-        background: var(--white);
+        background: var(--color-white);
         font-size: 0.875rem;
         font-weight: 500;
-        color: var(--gray-700);
+        color: var(--color-gray-700);
         cursor: pointer;
         transition: var(--transition);
         min-width: 150px;
@@ -528,7 +507,7 @@ if (!empty($search_params['prefecture'])) {
     
     .clean-select:focus {
         outline: none;
-        border-color: var(--primary);
+        border-color: var(--color-black);
         box-shadow: 0 0 0 3px rgb(37 99 235 / 0.1);
     }
     
@@ -537,10 +516,10 @@ if (!empty($search_params['prefecture'])) {
         align-items: center;
         gap: var(--space-2);
         padding: var(--space-2) var(--space-4);
-        background: var(--white);
-        border: 1px solid var(--gray-300);
+        background: var(--color-white);
+        border: 1px solid var(--color-gray-300);
         border-radius: var(--radius-md);
-        color: var(--gray-700);
+        color: var(--color-gray-700);
         font-size: 0.875rem;
         font-weight: 500;
         cursor: pointer;
@@ -548,19 +527,19 @@ if (!empty($search_params['prefecture'])) {
     }
     
     .clean-filter-button:hover {
-        border-color: var(--primary);
-        color: var(--primary);
+        border-color: var(--color-black);
+        color: var(--color-black);
     }
     
     .clean-filter-button.has-filters {
-        background: var(--primary);
-        color: var(--white);
-        border-color: var(--primary);
+        background: var(--color-black);
+        color: var(--color-white);
+        border-color: var(--color-black);
     }
     
     .clean-view-toggle {
         display: flex;
-        background: var(--gray-100);
+        background: var(--color-gray-100);
         border-radius: var(--radius-md);
         padding: 2px;
     }
@@ -569,7 +548,7 @@ if (!empty($search_params['prefecture'])) {
         padding: var(--space-2) var(--space-3);
         background: transparent;
         border: none;
-        color: var(--gray-600);
+        color: var(--color-gray-600);
         cursor: pointer;
         border-radius: calc(var(--radius-md) - 2px);
         transition: var(--transition);
@@ -577,12 +556,12 @@ if (!empty($search_params['prefecture'])) {
     }
     
     .clean-view-btn:hover {
-        color: var(--gray-800);
+        color: var(--color-gray-800);
     }
     
     .clean-view-btn.active {
-        background: var(--white);
-        color: var(--primary);
+        background: var(--color-white);
+        color: var(--color-black);
         box-shadow: var(--shadow-sm);
     }
     
@@ -614,37 +593,37 @@ if (!empty($search_params['prefecture'])) {
     }
     
     .clean-sidebar::-webkit-scrollbar-track {
-        background: var(--gray-100);
+        background: var(--color-gray-100);
         border-radius: var(--radius-md);
     }
     
     .clean-sidebar::-webkit-scrollbar-thumb {
-        background: var(--gray-400);
+        background: var(--color-gray-400);
         border-radius: var(--radius-md);
         transition: var(--transition);
     }
     
     .clean-sidebar::-webkit-scrollbar-thumb:hover {
-        background: var(--gray-600);
+        background: var(--color-gray-600);
     }
     
     /* Firefox scrollbar */
     .clean-sidebar {
         scrollbar-width: thin;
-        scrollbar-color: var(--gray-400) var(--gray-100);
+        scrollbar-color: var(--color-gray-400) var(--color-gray-100);
     }
     
     .clean-filter-card {
-        background: var(--white);
-        border: 1px solid var(--gray-200);
+        background: var(--color-white);
+        border: 1px solid var(--color-gray-200);
         border-radius: var(--radius-xl);
         overflow: hidden;
     }
     
     .clean-filter-header {
-        background: var(--gray-50);
+        background: var(--color-gray-50);
         padding: var(--space-4);
-        border-bottom: 1px solid var(--gray-200);
+        border-bottom: 1px solid var(--color-gray-200);
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -653,7 +632,7 @@ if (!empty($search_params['prefecture'])) {
     .clean-filter-title {
         font-size: 0.875rem;
         font-weight: 600;
-        color: var(--gray-900);
+        color: var(--color-gray-900);
         margin: 0;
     }
     
@@ -662,15 +641,15 @@ if (!empty($search_params['prefecture'])) {
         width: 2rem;
         height: 2rem;
         border: none;
-        background: var(--gray-200);
-        color: var(--gray-600);
+        background: var(--color-gray-200);
+        color: var(--color-gray-600);
         cursor: pointer;
         border-radius: 50%;
         transition: var(--transition);
     }
     
     .clean-filter-close:hover {
-        background: var(--gray-300);
+        background: var(--color-gray-300);
     }
     
     .clean-filter-body {
@@ -678,7 +657,7 @@ if (!empty($search_params['prefecture'])) {
         max-height: calc(100vh - 200px);
         overflow-y: auto;
         scrollbar-width: thin;
-        scrollbar-color: var(--gray-400) var(--gray-100);
+        scrollbar-color: var(--color-gray-400) var(--color-gray-100);
     }
     
     .clean-filter-body::-webkit-scrollbar {
@@ -686,24 +665,24 @@ if (!empty($search_params['prefecture'])) {
     }
     
     .clean-filter-body::-webkit-scrollbar-track {
-        background: var(--gray-100);
+        background: var(--color-gray-100);
         border-radius: var(--radius-sm);
     }
     
     .clean-filter-body::-webkit-scrollbar-thumb {
-        background: var(--gray-400);
+        background: var(--color-gray-400);
         border-radius: var(--radius-sm);
         transition: var(--transition);
     }
     
     .clean-filter-body::-webkit-scrollbar-thumb:hover {
-        background: var(--gray-600);
+        background: var(--color-gray-600);
     }
     
     .clean-filter-group {
         margin-bottom: var(--space-6);
         padding-bottom: var(--space-4);
-        border-bottom: 1px solid var(--gray-200);
+        border-bottom: 1px solid var(--color-gray-200);
     }
     
     .clean-filter-group:last-child {
@@ -715,7 +694,7 @@ if (!empty($search_params['prefecture'])) {
     .clean-filter-group-title {
         font-size: 0.75rem;
         font-weight: 700;
-        color: var(--gray-900);
+        color: var(--color-gray-900);
         margin-bottom: var(--space-3);
         text-transform: uppercase;
         letter-spacing: 0.05em;
@@ -732,28 +711,28 @@ if (!empty($search_params['prefecture'])) {
     }
     
     .clean-filter-option:hover {
-        background: var(--gray-50);
+        background: var(--color-gray-50);
     }
     
     .clean-filter-checkbox,
     .clean-filter-radio {
         width: 16px;
         height: 16px;
-        accent-color: var(--primary);
+        accent-color: var(--color-black);
         cursor: pointer;
     }
     
     .clean-filter-label {
         flex: 1;
         font-size: 0.875rem;
-        color: var(--gray-700);
+        color: var(--color-gray-700);
         font-weight: 400;
         cursor: pointer;
     }
     
     .clean-filter-count {
-        background: var(--gray-100);
-        color: var(--gray-600);
+        background: var(--color-gray-100);
+        color: var(--color-gray-600);
         font-size: 0.75rem;
         font-weight: 600;
         padding: 0 var(--space-2);
@@ -764,8 +743,8 @@ if (!empty($search_params['prefecture'])) {
     
     /* ===== RESULTS HEADER ===== */
     .clean-results-header {
-        background: var(--white);
-        border: 1px solid var(--gray-200);
+        background: var(--color-white);
+        border: 1px solid var(--color-gray-200);
         border-radius: var(--radius-lg);
         padding: var(--space-4);
         margin-bottom: var(--space-6);
@@ -783,12 +762,12 @@ if (!empty($search_params['prefecture'])) {
     .clean-results-number {
         font-size: 1.5rem;
         font-weight: 700;
-        color: var(--gray-900);
+        color: var(--color-gray-900);
     }
     
     .clean-results-text {
         font-size: 0.875rem;
-        color: var(--gray-600);
+        color: var(--color-gray-600);
         font-weight: 500;
     }
     
@@ -796,15 +775,15 @@ if (!empty($search_params['prefecture'])) {
         display: flex;
         align-items: center;
         gap: var(--space-2);
-        color: var(--gray-600);
+        color: var(--color-gray-600);
         font-size: 0.875rem;
     }
     
     .clean-spinner {
         width: 16px;
         height: 16px;
-        border: 2px solid var(--gray-300);
-        border-top-color: var(--primary);
+        border: 2px solid var(--color-gray-300);
+        border-top-color: var(--color-black);
         border-radius: 50%;
         animation: spin 1s linear infinite;
     }
@@ -835,8 +814,8 @@ if (!empty($search_params['prefecture'])) {
     
     /* Grant Card */
     .clean-grant-card {
-        background: var(--white);
-        border: 1px solid var(--gray-200);
+        background: var(--color-white);
+        border: 1px solid var(--color-gray-200);
         border-radius: var(--radius-lg);
         overflow: hidden;
         transition: var(--transition-slow);
@@ -844,14 +823,14 @@ if (!empty($search_params['prefecture'])) {
     }
     
     .clean-grant-card:hover {
-        border-color: var(--gray-300);
+        border-color: var(--color-gray-300);
         box-shadow: var(--shadow-lg);
         transform: translateY(-2px);
     }
     
     .clean-grant-card-header {
         padding: var(--space-4);
-        border-bottom: 1px solid var(--gray-200);
+        border-bottom: 1px solid var(--color-gray-200);
     }
     
     .clean-grant-card-body {
@@ -860,8 +839,8 @@ if (!empty($search_params['prefecture'])) {
     
     .clean-grant-card-footer {
         padding: var(--space-3) var(--space-4);
-        background: var(--gray-50);
-        border-top: 1px solid var(--gray-200);
+        background: var(--color-gray-50);
+        border-top: 1px solid var(--color-gray-200);
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -882,9 +861,9 @@ if (!empty($search_params['prefecture'])) {
         display: flex;
         align-items: center;
         justify-content: center;
-        background: var(--white);
-        border: 1px solid var(--gray-300);
-        color: var(--gray-700);
+        background: var(--color-white);
+        border: 1px solid var(--color-gray-300);
+        color: var(--color-gray-700);
         font-size: 0.875rem;
         font-weight: 500;
         cursor: pointer;
@@ -894,40 +873,40 @@ if (!empty($search_params['prefecture'])) {
     }
     
     .clean-page-btn:hover {
-        border-color: var(--primary);
-        color: var(--primary);
+        border-color: var(--color-black);
+        color: var(--color-black);
     }
     
     .clean-page-btn.current {
-        background: var(--primary);
-        color: var(--white);
-        border-color: var(--primary);
+        background: var(--color-black);
+        color: var(--color-white);
+        border-color: var(--color-black);
     }
     
     /* ===== NO RESULTS ===== */
     .clean-no-results {
         text-align: center;
         padding: var(--space-12);
-        background: var(--white);
-        border: 1px solid var(--gray-200);
+        background: var(--color-white);
+        border: 1px solid var(--color-gray-200);
         border-radius: var(--radius-lg);
     }
     
     .clean-no-results-icon {
         font-size: 3rem;
-        color: var(--gray-400);
+        color: var(--color-gray-400);
         margin-bottom: var(--space-4);
     }
     
     .clean-no-results-title {
         font-size: 1.25rem;
         font-weight: 600;
-        color: var(--gray-900);
+        color: var(--color-gray-900);
         margin-bottom: var(--space-2);
     }
     
     .clean-no-results-text {
-        color: var(--gray-600);
+        color: var(--color-gray-600);
         margin-bottom: var(--space-6);
         max-width: 400px;
         margin-left: auto;
@@ -936,8 +915,8 @@ if (!empty($search_params['prefecture'])) {
     
     .clean-reset-button {
         padding: var(--space-3) var(--space-6);
-        background: var(--primary);
-        color: var(--white);
+        background: var(--color-black);
+        color: var(--color-white);
         border: none;
         border-radius: var(--radius-md);
         font-weight: 500;
@@ -1016,7 +995,7 @@ if (!empty($search_params['prefecture'])) {
             left: -100%;
             width: 100%;
             height: 100%;
-            background: var(--white);
+            background: var(--color-white);
             z-index: 1000;
             transition: left 0.3s ease;
             overflow-y: auto;
@@ -1130,12 +1109,12 @@ if (!empty($search_params['prefecture'])) {
         display: flex;
         align-items: center;
         gap: 0.25rem;
-        color: var(--primary);
+        color: var(--color-black);
         font-weight: 500;
     }
     
     .clean-filter-more-btn:hover {
-        background: var(--gray-50);
+        background: var(--color-gray-50);
         color: var(--primary-dark);
     }
     
@@ -1152,23 +1131,23 @@ if (!empty($search_params['prefecture'])) {
     input:focus-visible,
     select:focus-visible,
     a:focus-visible {
-        outline: 2px solid var(--primary);
+        outline: 2px solid var(--color-black);
         outline-offset: 2px;
     }
     
     /* ===== FILTER ACTIONS ===== */
     .clean-filter-actions {
         padding: var(--space-4) 0;
-        border-top: 1px solid var(--gray-200);
+        border-top: 1px solid var(--color-gray-200);
         margin-top: var(--space-4);
     }
     
     .clean-reset-button {
         width: 100%;
         padding: var(--space-3) var(--space-4);
-        background: var(--gray-100);
-        color: var(--gray-700);
-        border: 1px solid var(--gray-300);
+        background: var(--color-gray-100);
+        color: var(--color-gray-700);
+        border: 1px solid var(--color-gray-300);
         border-radius: var(--radius-md);
         font-size: 0.875rem;
         font-weight: 500;
@@ -1181,8 +1160,8 @@ if (!empty($search_params['prefecture'])) {
     }
     
     .clean-reset-button:hover {
-        background: var(--gray-200);
-        border-color: var(--gray-400);
+        background: var(--color-gray-200);
+        border-color: var(--color-gray-400);
     }
     
     .clean-reset-button:active {
@@ -1203,8 +1182,8 @@ if (!empty($search_params['prefecture'])) {
         left: 50%;
         width: 16px;
         height: 16px;
-        border: 2px solid var(--gray-300);
-        border-top-color: var(--primary);
+        border: 2px solid var(--color-gray-300);
+        border-top-color: var(--color-black);
         border-radius: 50%;
         animation: spin 1s linear infinite;
         transform: translate(-50%, -50%);
@@ -1291,8 +1270,8 @@ if (!empty($search_params['prefecture'])) {
     
     /* ===== FILTER COUNT INDICATOR ===== */
     .clean-filter-count {
-        background: var(--primary);
-        color: var(--white);
+        background: var(--color-black);
+        color: var(--color-white);
         font-size: 0.75rem;
         font-weight: 600;
         padding: 0 var(--space-2);
@@ -1317,9 +1296,9 @@ if (!empty($search_params['prefecture'])) {
         overflow-y: auto;
         margin-bottom: var(--space-3);
         padding-right: var(--space-1);
-        border: 1px solid var(--gray-200);
+        border: 1px solid var(--color-gray-200);
         border-radius: var(--radius-md);
-        background: var(--white);
+        background: var(--color-white);
         scroll-behavior: smooth;
         overscroll-behavior: contain;
     }
@@ -1329,32 +1308,32 @@ if (!empty($search_params['prefecture'])) {
     }
     
     .clean-filter-list-container::-webkit-scrollbar-track {
-        background: var(--gray-50);
+        background: var(--color-gray-50);
         border-radius: var(--radius-md);
         margin: 4px 0;
     }
     
     .clean-filter-list-container::-webkit-scrollbar-thumb {
-        background: linear-gradient(180deg, var(--gray-400) 0%, var(--gray-500) 100%);
+        background: linear-gradient(180deg, var(--color-gray-400) 0%, var(--color-gray-500) 100%);
         border-radius: var(--radius-md);
-        border: 2px solid var(--gray-50);
+        border: 2px solid var(--color-gray-50);
         transition: all 0.3s ease;
     }
     
     .clean-filter-list-container::-webkit-scrollbar-thumb:hover {
-        background: linear-gradient(180deg, var(--gray-600) 0%, var(--gray-700) 100%);
-        border-color: var(--white);
+        background: linear-gradient(180deg, var(--color-gray-600) 0%, var(--color-gray-700) 100%);
+        border-color: var(--color-white);
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     }
     
     .clean-filter-list-container::-webkit-scrollbar-thumb:active {
-        background: var(--gray-800);
+        background: var(--color-gray-800);
     }
     
     /* Firefox scrollbar */
     .clean-filter-list-container {
         scrollbar-width: thin;
-        scrollbar-color: var(--gray-400) var(--gray-50);
+        scrollbar-color: var(--color-gray-400) var(--color-gray-50);
     }
     
     /* スクロール位置インジケーター */
@@ -1369,7 +1348,7 @@ if (!empty($search_params['prefecture'])) {
         left: 0;
         right: 8px;
         height: 20px;
-        background: linear-gradient(180deg, var(--white) 0%, transparent 100%);
+        background: linear-gradient(180deg, var(--color-white) 0%, transparent 100%);
         pointer-events: none;
         z-index: 2;
         opacity: 0;
@@ -1383,7 +1362,7 @@ if (!empty($search_params['prefecture'])) {
         left: 0;
         right: 8px;
         height: 20px;
-        background: linear-gradient(0deg, var(--white) 0%, transparent 100%);
+        background: linear-gradient(0deg, var(--color-white) 0%, transparent 100%);
         pointer-events: none;
         z-index: 2;
         opacity: 0;
@@ -1410,7 +1389,7 @@ if (!empty($search_params['prefecture'])) {
         left: 0;
         right: 20px;
         height: 20px;
-        background: linear-gradient(transparent, var(--white));
+        background: linear-gradient(transparent, var(--color-white));
         pointer-events: none;
         opacity: 0;
         transition: opacity 0.3s ease;
@@ -1428,25 +1407,25 @@ if (!empty($search_params['prefecture'])) {
     }
     
     .clean-filter-option:hover {
-        background: var(--gray-50);
+        background: var(--color-gray-50);
     }
     
     /* ===== 検索フィールド用スタイル ===== */
     .clean-filter-search-input {
         width: 100%;
         padding: var(--space-2) var(--space-3);
-        border: 1px solid var(--gray-300);
+        border: 1px solid var(--color-gray-300);
         border-radius: var(--radius-md);
         font-size: 0.875rem;
         font-weight: 400;
-        background: var(--white);
+        background: var(--color-white);
         transition: var(--transition);
         padding-right: 2.5rem;
     }
     
     .clean-filter-search-input:focus {
         outline: none;
-        border-color: var(--primary);
+        border-color: var(--color-black);
         box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
     }
     
@@ -1461,7 +1440,7 @@ if (!empty($search_params['prefecture'])) {
         right: 0.5rem;
         background: none;
         border: none;
-        color: var(--gray-500);
+        color: var(--color-gray-500);
         cursor: pointer;
         padding: 0.25rem;
         border-radius: 50%;
@@ -1475,15 +1454,15 @@ if (!empty($search_params['prefecture'])) {
     }
     
     .filter-search-clear:hover {
-        background: var(--gray-200);
-        color: var(--gray-700);
+        background: var(--color-gray-200);
+        color: var(--color-gray-700);
     }
     
     .filter-search-toggle {
         margin-left: auto;
         cursor: pointer;
         padding: 0.25rem;
-        color: var(--gray-600);
+        color: var(--color-gray-600);
         border-radius: 50%;
         width: 1.5rem;
         height: 1.5rem;
@@ -1495,14 +1474,14 @@ if (!empty($search_params['prefecture'])) {
     }
     
     .filter-search-toggle:hover {
-        background: var(--gray-200);
-        color: var(--primary);
+        background: var(--color-gray-200);
+        color: var(--color-black);
     }
     
     /* ===== カーセンサー風上部フィルターバー ===== */
     .top-filter-bar {
-        background: var(--white);
-        border: 1px solid var(--gray-200);
+        background: var(--color-white);
+        border: 1px solid var(--color-gray-200);
         border-radius: var(--radius-lg);
         padding: var(--space-4);
         margin-bottom: var(--space-6);
@@ -1512,7 +1491,7 @@ if (!empty($search_params['prefecture'])) {
     .top-filter-title {
         font-size: 0.875rem;
         font-weight: 700;
-        color: var(--gray-900);
+        color: var(--color-gray-900);
         margin-bottom: var(--space-3);
         display: flex;
         align-items: center;
@@ -1535,7 +1514,7 @@ if (!empty($search_params['prefecture'])) {
     .top-filter-label {
         font-size: 0.75rem;
         font-weight: 600;
-        color: var(--gray-700);
+        color: var(--color-gray-700);
         text-transform: uppercase;
         letter-spacing: 0.05em;
         margin-bottom: var(--space-1);
@@ -1543,18 +1522,18 @@ if (!empty($search_params['prefecture'])) {
     
     .top-filter-select {
         padding: var(--space-2) var(--space-3);
-        border: 1px solid var(--gray-300);
+        border: 1px solid var(--color-gray-300);
         border-radius: var(--radius-md);
-        background: var(--white);
+        background: var(--color-white);
         font-size: 0.875rem;
-        color: var(--gray-700);
+        color: var(--color-gray-700);
         cursor: pointer;
         transition: var(--transition);
     }
     
     .top-filter-select:focus {
         outline: none;
-        border-color: var(--primary);
+        border-color: var(--color-black);
         box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
     }
     
@@ -1566,10 +1545,10 @@ if (!empty($search_params['prefecture'])) {
     
     .top-filter-btn {
         padding: var(--space-2) var(--space-4);
-        background: var(--gray-100);
-        border: 1px solid var(--gray-300);
+        background: var(--color-gray-100);
+        border: 1px solid var(--color-gray-300);
         border-radius: var(--radius-md);
-        color: var(--gray-700);
+        color: var(--color-gray-700);
         font-size: 0.875rem;
         font-weight: 500;
         cursor: pointer;
@@ -1577,20 +1556,20 @@ if (!empty($search_params['prefecture'])) {
     }
     
     .top-filter-btn:hover {
-        background: var(--gray-200);
-        border-color: var(--gray-400);
+        background: var(--color-gray-200);
+        border-color: var(--color-gray-400);
     }
     
     .top-filter-btn.active {
-        background: var(--primary);
-        color: var(--white);
-        border-color: var(--primary);
+        background: var(--color-black);
+        color: var(--color-white);
+        border-color: var(--color-black);
     }
     
     .top-filter-apply-btn {
-        background: var(--primary);
-        color: var(--white);
-        border: 1px solid var(--primary);
+        background: var(--color-black);
+        color: var(--color-white);
+        border: 1px solid var(--color-black);
         font-weight: 600;
     }
     
@@ -1602,12 +1581,12 @@ if (!empty($search_params['prefecture'])) {
     /* Prefecture and Municipality Filter Styling */
     .prefecture-filter-group,
     .municipality-filter-group {
-        background: linear-gradient(135deg, var(--gray-50) 0%, var(--white) 100%);
+        background: linear-gradient(135deg, var(--color-gray-50) 0%, var(--color-white) 100%);
         border-radius: var(--radius-xl);
         padding: var(--space-5);
         margin-bottom: var(--space-6);
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-        border: 1px solid var(--gray-200);
+        border: 1px solid var(--color-gray-200);
     }
     
     .prefecture-option,
@@ -1619,14 +1598,14 @@ if (!empty($search_params['prefecture'])) {
     
     .prefecture-option:hover,
     .municipality-option:hover {
-        background: var(--gray-50);
+        background: var(--color-gray-50);
         transform: translateX(4px);
     }
     
     .prefecture-option input:checked + .clean-filter-label,
     .municipality-option input:checked + .clean-filter-label {
         font-weight: 700;
-        color: var(--primary);
+        color: var(--color-black);
     }
     
     .prefecture-search-wrapper,
@@ -1635,8 +1614,8 @@ if (!empty($search_params['prefecture'])) {
         display: none;
         align-items: center;
         gap: 0.5rem;
-        background: var(--white);
-        border: 1px solid var(--gray-200);
+        background: var(--color-white);
+        border: 1px solid var(--color-gray-200);
         border-radius: var(--radius-md);
         padding: var(--space-1);
         margin-bottom: var(--space-3);
@@ -1645,19 +1624,19 @@ if (!empty($search_params['prefecture'])) {
     .loading-municipality-message {
         text-align: center;
         padding: var(--space-8) var(--space-4);
-        color: var(--gray-600);
+        color: var(--color-gray-600);
         font-size: 0.875rem;
     }
     
     .loading-municipality-message i {
         margin-right: var(--space-2);
-        color: var(--primary);
+        color: var(--color-black);
     }
     
     .filter-sub-title {
         font-size: 0.6875rem;
         font-weight: 700;
-        color: var(--gray-700);
+        color: var(--color-gray-700);
         text-transform: uppercase;
         letter-spacing: 0.05em;
         margin-bottom: var(--space-3);
@@ -1670,7 +1649,7 @@ if (!empty($search_params['prefecture'])) {
     .filter-hint {
         font-size: 0.625rem;
         font-weight: 400;
-        color: var(--gray-500);
+        color: var(--color-gray-500);
         text-transform: none;
         letter-spacing: normal;
         margin-left: auto;
@@ -1679,9 +1658,9 @@ if (!empty($search_params['prefecture'])) {
     .no-municipality-message {
         padding: var(--space-3);
         text-align: center;
-        color: var(--gray-500);
+        color: var(--color-gray-500);
         font-size: 0.75rem;
-        background: var(--gray-50);
+        background: var(--color-gray-50);
         border-radius: var(--radius-md);
         margin-top: var(--space-2);
     }
@@ -1690,7 +1669,7 @@ if (!empty($search_params['prefecture'])) {
         content: '';
         width: 3px;
         height: 12px;
-        background: var(--primary);
+        background: var(--color-black);
         border-radius: 2px;
     }
     
@@ -1817,36 +1796,36 @@ if (!empty($search_params['prefecture'])) {
     
     /* ===== UX向上：ホバーアニメーション ===== */
     .clean-filter-option:hover {
-        background: var(--gray-50);
+        background: var(--color-gray-50);
         transform: translateX(2px);
     }
     
     .clean-filter-option input:checked + .clean-filter-label {
         font-weight: 600;
-        color: var(--primary);
+        color: var(--color-black);
     }
     
     /* アイコン付きフィルタータイトルのスタイル */
     .clean-filter-group-title i {
-        color: var(--primary);
+        color: var(--color-black);
         margin-right: 0.5rem;
         font-size: 0.875rem;
     }
     
     .filter-sub-title i {
-        color: var(--primary);
+        color: var(--color-black);
         margin-right: 0.25rem;
         font-size: 0.75rem;
     }
     
     /* ===== 白黒スタイリッシュ：カテゴリフィルター ===== */
     .category-filter-group {
-        background: linear-gradient(135deg, var(--gray-50) 0%, var(--white) 100%);
+        background: linear-gradient(135deg, var(--color-gray-50) 0%, var(--color-white) 100%);
         border-radius: var(--radius-xl);
         padding: var(--space-5);
         margin-bottom: var(--space-6);
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-        border: 1px solid var(--gray-200);
+        border: 1px solid var(--color-gray-200);
     }
     
     .category-grid-container {
@@ -1862,8 +1841,8 @@ if (!empty($search_params['prefecture'])) {
         align-items: center;
         justify-content: center;
         padding: var(--space-4);
-        background: var(--white);
-        border: 2px solid var(--gray-200);
+        background: var(--color-white);
+        border: 2px solid var(--color-gray-200);
         border-radius: var(--radius-lg);
         cursor: pointer;
         transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -1895,7 +1874,7 @@ if (!empty($search_params['prefecture'])) {
     
     /* 通常状態のホバー */
     .category-chip-fa:hover {
-        border-color: var(--gray-900);
+        border-color: var(--color-gray-900);
         transform: translateY(-4px);
         box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
     }
@@ -1906,9 +1885,9 @@ if (!empty($search_params['prefecture'])) {
     
     /* 選択状態 */
     .category-chip-fa.selected {
-        background: linear-gradient(135deg, var(--gray-900) 0%, var(--black) 100%);
-        border-color: var(--gray-900);
-        color: var(--white);
+        background: linear-gradient(135deg, var(--color-gray-900) 0%, var(--black) 100%);
+        border-color: var(--color-gray-900);
+        color: var(--color-white);
         transform: translateY(-2px);
         box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
     }
@@ -1928,7 +1907,7 @@ if (!empty($search_params['prefecture'])) {
         display: flex;
         align-items: center;
         justify-content: center;
-        background: var(--gray-100);
+        background: var(--color-gray-100);
         border-radius: 50%;
         margin-bottom: var(--space-3);
         transition: all 0.3s ease;
@@ -1947,12 +1926,12 @@ if (!empty($search_params['prefecture'])) {
     /* Font Awesome アイコン */
     .category-fa-icon {
         font-size: 1.5rem;
-        color: var(--gray-900);
+        color: var(--color-gray-900);
         transition: all 0.3s ease;
     }
     
     .category-chip-fa.selected .category-fa-icon {
-        color: var(--white);
+        color: var(--color-white);
     }
     
     /* カテゴリ名 */
@@ -1961,12 +1940,12 @@ if (!empty($search_params['prefecture'])) {
         font-weight: 600;
         line-height: 1.3;
         margin-bottom: var(--space-1);
-        color: var(--gray-900);
+        color: var(--color-gray-900);
         transition: all 0.3s ease;
     }
     
     .category-chip-fa.selected .category-name {
-        color: var(--white);
+        color: var(--color-white);
         font-weight: 700;
     }
     
@@ -1975,8 +1954,8 @@ if (!empty($search_params['prefecture'])) {
         position: absolute;
         top: 8px;
         right: 8px;
-        background: var(--gray-900);
-        color: var(--white);
+        background: var(--color-gray-900);
+        color: var(--color-white);
         font-size: 0.6875rem;
         font-weight: 700;
         padding: 3px 8px;
@@ -1989,13 +1968,13 @@ if (!empty($search_params['prefecture'])) {
     
     .category-chip-fa.selected .category-count-badge {
         background: rgba(255, 255, 255, 0.25);
-        color: var(--white);
+        color: var(--color-white);
         backdrop-filter: blur(4px);
     }
     
     /* フォーカス状態（アクセシビリティ） */
     .category-chip-fa:focus-within {
-        outline: 3px solid var(--gray-900);
+        outline: 3px solid var(--color-gray-900);
         outline-offset: 2px;
     }
     
@@ -2131,7 +2110,7 @@ if (!empty($search_params['prefecture'])) {
                     ×
                 </button>
             </div>
-            <div class="ai-search-hint" style="text-align: center; margin-top: 0.5rem; font-size: 0.75rem; color: var(--gray-600);">
+            <div class="ai-search-hint" style="text-align: center; margin-top: 0.5rem; font-size: 0.75rem; color: var(--color-gray-600);">
                 AI機能強化検索：意図を理解して最適な補助金を提案します
             </div>
         </div>

@@ -29,26 +29,15 @@
            ULTRA STYLISH HEADER COMPLETE STYLES
            =============================================== */
         
+        /* ========== 統一CSS変数システム参照（style.cssで定義済み） ========== */
+        /* メインカラーはstyle.cssの統一変数を使用 */
+        
+        /* header.php専用の追加変数（統一変数をベースに拡張） */
         :root {
-            /* カラーパレット */
-            --color-white: #ffffff;
-            --color-black: #000000;
-            --color-yellow: #ffeb3b;
+            /* カラーエイリアス（統一変数への参照） */
             --color-yellow-dark: #ffc107;
             --color-yellow-light: #fff59d;
             --color-yellow-glow: rgba(255, 235, 59, 0.3);
-            
-            /* グレースケール */
-            --color-gray-50: #fafafa;
-            --color-gray-100: #f5f5f5;
-            --color-gray-200: #eeeeee;
-            --color-gray-300: #e0e0e0;
-            --color-gray-400: #bdbdbd;
-            --color-gray-500: #9e9e9e;
-            --color-gray-600: #757575;
-            --color-gray-700: #616161;
-            --color-gray-800: #424242;
-            --color-gray-900: #212121;
             
             /* グラスモーフィズム */
             --glass-bg: rgba(255, 255, 255, 0.1);
@@ -57,21 +46,13 @@
             --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
             --glass-backdrop: blur(20px);
             
-            /* セマンティックカラー */
-            --color-primary: var(--color-yellow);
-            --color-secondary: var(--color-black);
-            --color-success: #4caf50;
-            --color-info: #2196f3;
-            --color-warning: #ff9800;
-            --color-danger: #f44336;
-            
-            /* テキストカラー */
+            /* テキストカラー（統一変数ベース） */
             --text-primary: var(--color-gray-900);
             --text-secondary: var(--color-gray-600);
             --text-tertiary: var(--color-gray-500);
             --text-inverse: var(--color-white);
             
-            /* 背景カラー */
+            /* 背景カラー（統一変数ベース） */
             --bg-primary: var(--color-white);
             --bg-secondary: var(--color-gray-50);
             --bg-tertiary: var(--color-gray-100);
@@ -110,14 +91,12 @@
             --radius-3xl: 1.5rem;
             --radius-full: 9999px;
             
-            /* トランジション */
-            --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-            --transition-base: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            /* トランジション（統一変数を優先使用） */
+            --transition-base: var(--transition-normal);
             --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
             
             /* フォント */
-            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-family: var(--font-primary);
             --font-weight-light: 300;
             --font-weight-normal: 400;
             --font-weight-medium: 500;

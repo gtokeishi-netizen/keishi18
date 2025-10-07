@@ -7,7 +7,7 @@
  * 機能は完全保持、デザインをクリーンに刷新
  * 
  * @package Grant_Insight_Clean
- * @version 10.0.0
+ * @version 10.0.0-unified
  */
 
 // セキュリティチェック
@@ -30,51 +30,11 @@ $title = get_the_title($post_id);
 $permalink = get_permalink($post_id);
 $excerpt = get_the_excerpt($post_id);
 
-// 📋 完全31列対応 ACFフィールド取得（single-grant.phpと統一）
-$grant_data = array(
-    // 基本情報 (A-G列)
-    'organization' => get_field('organization', $post_id) ?: '',
-    'organization_type' => get_field('organization_type', $post_id) ?: '',
-    
-    // 金額情報 (H-I列)
-    'max_amount' => get_field('max_amount', $post_id) ?: '',
-    'max_amount_numeric' => intval(get_field('max_amount_numeric', $post_id)),
-    'min_amount' => intval(get_field('min_amount', $post_id)),
-    'amount_note' => get_field('amount_note', $post_id) ?: '',
-    
-    // 期間・締切情報 (J-K列)
-    'deadline' => get_field('deadline', $post_id) ?: '',
-    'deadline_date' => get_field('deadline_date', $post_id) ?: '',
-    'application_period' => get_field('application_period', $post_id) ?: '',
-    'deadline_note' => get_field('deadline_note', $post_id) ?: '',
-    
-    // 申請・組織情報 (L-Q列)
-    'grant_target' => get_field('grant_target', $post_id) ?: '',
-    'application_method' => get_field('application_method', $post_id) ?: '',
-    'contact_info' => get_field('contact_info', $post_id) ?: '',
-    'official_url' => get_field('official_url', $post_id) ?: '',
-    
-    // 地域・ステータス情報 (R-S列)
-    'regional_limitation' => get_field('regional_limitation', $post_id) ?: '',
-    'application_status' => get_field('application_status', $post_id) ?: 'open',
-    
-    // ★ 新規拡張フィールド (X-AD列) - 31列対応
-    'external_link' => get_field('external_link', $post_id) ?: '',
-    'region_notes' => get_field('region_notes', $post_id) ?: '',
-    'required_documents' => get_field('required_documents', $post_id) ?: '',
-    'adoption_rate' => floatval(get_field('adoption_rate', $post_id)),
-    'grant_difficulty' => get_field('grant_difficulty', $post_id) ?: 'normal',
-    'target_expenses' => get_field('target_expenses', $post_id) ?: '',
-    'subsidy_rate' => get_field('subsidy_rate', $post_id) ?: '',
-    
-    // 管理・統計情報
-    'is_featured' => get_field('is_featured', $post_id) ?: false,
-    'views_count' => intval(get_field('views_count', $post_id)),
-    'priority_order' => intval(get_field('priority_order', $post_id)) ?: 100,
-    
-    // AI関連
-    'ai_summary' => get_field('ai_summary', $post_id) ?: get_post_meta($post_id, 'ai_summary', true),
-);
+// 📋 統一ACFフィールド取得関数を使用（重複排除・パフォーマンス最適化）
+$grant_data = gi_get_all_grant_fields($post_id);
+
+// AI関連の個別フィールド追加（後方互換性）
+$grant_data['ai_summary'] = get_field('ai_summary', $post_id) ?: get_post_meta($post_id, 'ai_summary', true);
 
 // 個別変数に展開（後方互換性のため）
 $ai_summary = $grant_data['ai_summary'];
@@ -83,13 +43,13 @@ $max_amount_numeric = $grant_data['max_amount_numeric'];
 $application_status = $grant_data['application_status'];
 $organization = $grant_data['organization'];
 $grant_target = $grant_data['grant_target'];
-$subsidy_rate = $grant_data['subsidy_rate'];
+$subsidy_rate = $grant_data['subsidy_rate_detailed']; // 統一フィールド名に変更
 $grant_difficulty = $grant_data['grant_difficulty'];
 $grant_success_rate = $grant_data['adoption_rate'];
 $official_url = $grant_data['official_url'];
-$eligible_expenses = $grant_data['target_expenses'];
+$eligible_expenses = $grant_data['eligible_expenses_detailed']; // 統一フィールド名に変更
 $application_method = $grant_data['application_method'];
-$required_documents = $grant_data['required_documents'];
+$required_documents = $grant_data['required_documents_detailed']; // 統一フィールド名に変更
 $contact_info = $grant_data['contact_info'];
 $is_featured = $grant_data['is_featured'];
 $priority_order = $grant_data['priority_order'];

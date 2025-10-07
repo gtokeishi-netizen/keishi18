@@ -21,25 +21,21 @@ if (!defined('ABSPATH')) {
  * =============================================================================
  */
 
-// AI検索機能
-add_action('wp_ajax_gi_ai_search', 'handle_ai_search');
-add_action('wp_ajax_nopriv_gi_ai_search', 'handle_ai_search');
+// AI検索機能 - functions.php で登録済み (gi_handle_ai_search_unified)
+// Removed duplicate registrations to prevent conflicts
 
-// AIチャット機能  
-add_action('wp_ajax_gi_ai_chat', 'handle_ai_chat_request');
-add_action('wp_ajax_nopriv_gi_ai_chat', 'handle_ai_chat_request');
+// AIチャット機能 - functions.php で登録済み (gi_handle_ai_chat_unified)
+// Removed duplicate registrations to prevent conflicts
 
-// Grant AI質問機能
-add_action('wp_ajax_handle_grant_ai_question', 'handle_grant_ai_question');
-add_action('wp_ajax_nopriv_handle_grant_ai_question', 'handle_grant_ai_question');
+// Grant AI質問機能 - functions.php で登録済み (gi_handle_grant_ai_question_unified)
+// Removed duplicate registrations to prevent conflicts
 
 // 音声入力機能
 add_action('wp_ajax_gi_voice_input', 'gi_ajax_process_voice_input');
 add_action('wp_ajax_nopriv_gi_voice_input', 'gi_ajax_process_voice_input');
 
-// 検索候補機能
-add_action('wp_ajax_gi_search_suggestions', 'gi_ajax_get_search_suggestions');
-add_action('wp_ajax_nopriv_gi_search_suggestions', 'gi_ajax_get_search_suggestions');
+// 検索候補機能 - functions.php で登録済み (gi_handle_search_suggestions_unified)
+// Removed duplicate registrations to prevent conflicts
 
 // 音声履歴機能
 add_action('wp_ajax_gi_voice_history', 'gi_ajax_save_voice_history');
@@ -49,23 +45,19 @@ add_action('wp_ajax_nopriv_gi_voice_history', 'gi_ajax_save_voice_history');
 add_action('wp_ajax_gi_test_connection', 'gi_ajax_test_connection');
 add_action('wp_ajax_nopriv_gi_test_connection', 'gi_ajax_test_connection');
 
-// お気に入り機能
-add_action('wp_ajax_gi_toggle_favorite', 'gi_ajax_toggle_favorite');
-add_action('wp_ajax_nopriv_gi_toggle_favorite', 'gi_ajax_toggle_favorite');
+// お気に入り機能 - functions.php で登録済み (gi_handle_toggle_favorite_unified)
+// Removed duplicate registrations to prevent conflicts
 
-// 助成金ロード機能（フィルター・検索）
-add_action('wp_ajax_gi_load_grants', 'gi_load_grants');
-add_action('wp_ajax_nopriv_gi_load_grants', 'gi_load_grants');
+// 助成金ロード機能 - functions.php で登録済み (gi_handle_load_grants_unified)
+// Keeping gi_ajax_load_grants as it's different from unified handler
 add_action('wp_ajax_gi_ajax_load_grants', 'gi_ajax_load_grants');
 add_action('wp_ajax_nopriv_gi_ajax_load_grants', 'gi_ajax_load_grants');
 
-// チャット履歴機能
-add_action('wp_ajax_gi_get_chat_history', 'gi_ajax_get_chat_history');
-add_action('wp_ajax_nopriv_gi_get_chat_history', 'gi_ajax_get_chat_history');
+// チャット履歴機能 - functions.php で登録済み (gi_handle_get_chat_history_unified)
+// Removed duplicate registrations to prevent conflicts
 
-// 検索履歴機能
-add_action('wp_ajax_gi_get_search_history', 'gi_ajax_get_search_history');
-add_action('wp_ajax_nopriv_gi_get_search_history', 'gi_ajax_get_search_history');
+// 検索履歴機能 - functions.php で登録済み (gi_handle_get_search_history_unified)
+// Removed duplicate registrations to prevent conflicts
 
 // AIフィードバック機能
 add_action('wp_ajax_gi_ai_feedback', 'gi_ajax_submit_ai_feedback');
@@ -586,13 +578,8 @@ function gi_ajax_toggle_favorite() {
 /**
  * セキュリティ検証の統一処理
  */
-function gi_verify_ajax_nonce() {
-    $nonce = $_POST['nonce'] ?? '';
-    return !empty($nonce) && (
-        wp_verify_nonce($nonce, 'gi_ai_search_nonce') || 
-        wp_verify_nonce($nonce, 'gi_ajax_nonce')
-    );
-}
+// gi_verify_ajax_nonce() function is defined in functions.php
+// Removed duplicate definition to prevent conflicts
 
 /**
  * Enhanced セマンティック検索
